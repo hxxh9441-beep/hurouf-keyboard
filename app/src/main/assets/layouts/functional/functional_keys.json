@@ -5,21 +5,32 @@
     { "label": "delete", "width": 0.15 }
   ],
   [
-    { "label": "symbol_alpha", "width": 0.15 },
+    { "label": "symbol_alpha", "width": 0.10 },
     { "$": "variation_selector",
-      "default":  { "label": "comma", "labelFlags": 1073741824 },
-      "email":    { "label": "@", "labelFlags": 1073741824, "groupId": 1, "type": "function" },
-      "uri":      { "label": "/", "labelFlags": 1073741824, "groupId": 1, "type": "function" }
+      "email": { "label": "@", "labelFlags": 1073741824, "groupId": 1, "type": "function", "width": 0.1 },
+      "uri":   { "label": "/", "labelFlags": 1073741824, "groupId": 1, "type": "function", "width": 0.1 }
     },
-    { "$": "keyboard_state_selector", "languageKeyEnabled": { "$": "keyboard_state_selector", "alphabet": { "label": "language_switch" }}},
-    { "$": "keyboard_state_selector", "emojiKeyEnabled": { "$": "keyboard_state_selector", "alphabet": { "label": "emoji" }}},
-    { "$": "keyboard_state_selector", "symbols": { "label": "numpad" } },
+    { "$": "keyboard_state_selector", "languageKeyEnabled": { "label": "language_switch", "width": 0.09 } },
+    { "$": "keyboard_state_selector", "emojiKeyEnabled": { "label": "emoji", "width": 0.09 } },
     { "label": "space" },
-    { "$": "keyboard_state_selector",
-      "symbols": { "$": "keyboard_state_selector", "dpadKeyEnabled": { "label": "dpad" } },
-      "dpad": { "label": "symbol" }
+    { "$": "layout_direction_selector",
+      "ltr": { "$": "keyboard_state_selector" },
+      "rtl": { "$": "keyboard_state_selector",
+        "alphabet": {
+          "label": "\u25CC\u064B", "code": 1611, "width": 0.09,
+          "popup": { "relevant": [
+            { "label": "\u0640", "code": 1600 },
+            { "label": "\u25CC\u064E", "code": 1614 },
+            { "label": "\u25CC\u064F", "code": 1615 },
+            { "label": "\u25CC\u0650", "code": 1616 },
+            { "label": "\u25CC\u0651", "code": 1617 },
+            { "label": "\u25CC\u0652", "code": 1618 },
+            { "label": "\u25CC\u064C", "code": 1612 },
+            { "label": "\u25CC\u064D", "code": 1613 }
+          ] }
+        }
+      }
     },
-    { "label": "period", "labelFlags": 1073741824 },
-    { "label": "action", "width": 0.15, "labelFlags": 1073741824 }
+    { "label": "action", "width": 0.20, "labelFlags": 1073741824 }
   ]
 ]

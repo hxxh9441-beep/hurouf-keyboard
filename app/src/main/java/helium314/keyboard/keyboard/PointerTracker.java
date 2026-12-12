@@ -1170,8 +1170,14 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             sListener.onReleaseKey(popupKeyCode, false);
             return;
         }
-        if (code == KeyCode.LANGUAGE_SWITCH
-                || (code == Constants.CODE_SPACE && key.getPopupKeys() == null && Settings.getValues().mSpaceForLangChange)
+        if (code == KeyCode.LANGUAGE_SWITCH) {
+            // Hurouf: long press on the globe opens the Hurouf settings (a tap switches the language)
+            cancelKeyTracking();
+            sListener.onReleaseKey(code, false);
+            sListener.onCodeInput(KeyCode.SETTINGS, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false);
+            return;
+        }
+        if ((code == Constants.CODE_SPACE && key.getPopupKeys() == null && Settings.getValues().mSpaceForLangChange)
         ) {
             // Long pressing the space key invokes IME switcher dialog.
             if (sListener.onCustomRequest(KeyboardActionListener.CustomAction.SHOW_INPUT_METHOD_PICKER)) {

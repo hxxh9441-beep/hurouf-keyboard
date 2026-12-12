@@ -113,16 +113,16 @@ fun createPreferencesSettings(context: Context) = listOf(
     Setting(context, Settings.PREF_SHOW_POPUP_HINTS, R.string.show_popup_hints, R.string.show_popup_hints_summary) {
         SwitchPreference(it, Defaults.PREF_SHOW_POPUP_HINTS) { KeyboardSwitcher.getInstance().setThemeNeedsReload() }
     },
-    Setting(context, Settings.PREF_POPUP_ON, R.string.popup_on_keypress) {
+    Setting(context, Settings.PREF_POPUP_ON, R.string.popup_on_keypress, R.string.hurouf_popup_on_summary) {
         SwitchPreference(it, Defaults.PREF_POPUP_ON) { KeyboardSwitcher.getInstance().reloadKeyboard() }
     },
-    Setting(context, Settings.PREF_VIBRATE_ON, R.string.vibrate_on_keypress) {
+    Setting(context, Settings.PREF_VIBRATE_ON, R.string.vibrate_on_keypress, R.string.hurouf_vibrate_on_summary) {
         SwitchPreference(it, Defaults.PREF_VIBRATE_ON)
     },
     Setting(context, Settings.PREF_VIBRATE_IN_DND_MODE, R.string.vibrate_in_dnd_mode) {
         SwitchPreference(it, Defaults.PREF_VIBRATE_IN_DND_MODE)
     },
-    Setting(context, Settings.PREF_SOUND_ON, R.string.sound_on_keypress) {
+    Setting(context, Settings.PREF_SOUND_ON, R.string.sound_on_keypress, R.string.hurouf_sound_on_summary) {
         SwitchPreference(it, Defaults.PREF_SOUND_ON)
     },
     Setting(context, Settings.PREF_SHOW_EMOJI_DESCRIPTIONS, R.string.show_emoji_descriptions) {
@@ -187,7 +187,7 @@ fun createPreferencesSettings(context: Context) = listOf(
             range = 1f..121f,
         ) { ClipboardDao.getInstance(ctx)?.clearOldClips(true) }
     },
-    Setting(context, Settings.PREF_CLIPBOARD_HISTORY_PINNED_FIRST, R.string.clipboard_history_pinned_first) {
+    Setting(context, Settings.PREF_CLIPBOARD_HISTORY_PINNED_FIRST, R.string.clipboard_history_pinned_first, R.string.hurouf_pinned_first_summary) {
         SwitchPreference(it, Defaults.PREF_CLIPBOARD_HISTORY_PINNED_FIRST)
     },
     Setting(context, Settings.PREF_CLIPBOARD_USE_FILES, R.string.clipboard_history_files) {

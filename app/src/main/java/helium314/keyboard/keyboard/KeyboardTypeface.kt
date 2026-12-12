@@ -66,11 +66,23 @@ object KeyboardTypeface {
         return cachedCustomFontFamily
     }
 
+    // Hurouf: the Saudi Riyal sign (U+20C1, Unicode 17) is missing in most system fonts, so keys draw it with a bundled font
+    private const val SAUDI_RIYAL_SIGN = '\u20C1'
+    private var riyalTypeface: Typeface? = null
+
+    private fun riyalTypeface(): Typeface? {
+        riyalTypeface?.let { return it }
+        val context = Settings.getCurrentContext() ?: return null
+        return runCatching { Typeface.createFromAsset(context.assets, "fonts/riyal.ttf") }.getOrNull()
+            .also { riyalTypeface = it }
+    }
+
     @JvmStatic
     fun resolve(
         text: CharSequence?,
         defaultTypeface: Typeface = Typeface.DEFAULT,
     ): Typeface {
+        if (text != null && text.contains(SAUDI_RIYAL_SIGN)) riyalTypeface()?.let { return it }
         val emojiTypeface = emojiTypeface()
         return if (emojiTypeface != null && text != null && isEmoji(text)) {
             emojiTypeface

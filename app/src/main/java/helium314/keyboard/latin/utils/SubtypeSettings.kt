@@ -224,11 +224,15 @@ object SubtypeSettings {
                 ?: LocaleUtils.getBestMatch(locale, resourceSubtypesByLocale.keys) {it}?.let { resourceSubtypesByLocale[it] }
             subtypesOfLocale?.firstOrNull()
         }
-        if (subtypes.isEmpty()) {
+        // Hurouf: Arabic and English are always enabled by default, system locale decides the order
+        val arabic = resourceSubtypesByLocale.entries.firstOrNull { it.key.language == "ar" }?.value?.firstOrNull()
+        val english = resourceSubtypesByLocale[Locale.US]?.firstOrNull()
+        val defaults = (subtypes + listOfNotNull(arabic, english)).distinct()
+        if (defaults.isEmpty()) {
             // hardcoded fallback to en-US for weird cases
             systemSubtypes.add(resourceSubtypesByLocale[Locale.US]!!.first())
         } else {
-            systemSubtypes.addAll(subtypes)
+            systemSubtypes.addAll(defaults)
         }
         return systemSubtypes
     }

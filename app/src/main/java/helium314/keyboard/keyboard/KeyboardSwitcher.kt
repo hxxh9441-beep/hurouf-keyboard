@@ -299,6 +299,8 @@ class KeyboardSwitcher private constructor() {
             inputView?.let { FloatingKeyboardUtils.setFloating(it.root) }
     }
 
+    fun refreshWindowInsets() { inputView?.root?.refreshWindowInsets() }
+
     fun updateSoftInputWindowLayoutParameters() = latinIME.updateSoftInputWindowLayoutParameters(inputView?.root)
 
     private fun setMainKeyboardFrame(settingsValues: SettingsValues, toggleState: KeyboardSwitchState) {
@@ -316,6 +318,7 @@ class KeyboardSwitcher private constructor() {
         inputView.suggestionStripView.isVisible = latinIME.hasSuggestionStripView()
         clipboardHistory?.isGone = true
         clipboardHistory?.stopClipboardHistory()
+        inputView.root.refreshWindowInsets()
     }
 
     fun onToggleKeyboard(toggleState: KeyboardSwitchState) {
@@ -573,6 +576,7 @@ class KeyboardSwitcher private constructor() {
                 latinIME.currentInputEditorInfo, latinIME.mKeyboardActionListener
             )
             inputView.emojiPalettesView.isGone = false
+            inputView.root.refreshWindowInsets()
         }
 
         override fun setClipboardKeyboard() {
@@ -594,6 +598,7 @@ class KeyboardSwitcher private constructor() {
                 latinIME.currentInputEditorInfo, latinIME.mKeyboardActionListener
             )
             inputView.clipboardHistoryView.isGone = false
+            inputView.root.refreshWindowInsets()
         }
 
         override fun setNumpadKeyboard() {

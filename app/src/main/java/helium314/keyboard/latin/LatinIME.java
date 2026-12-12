@@ -919,6 +919,7 @@ public class LatinIME extends InputMethodService implements
     @Override
     public void onWindowShown() {
         super.onWindowShown();
+        mKeyboardSwitcher.refreshWindowInsets();
         if (isInputViewShown()) {
             mKeyboardSwitcher.onWindowShown();
             setNavigationBarColor();
@@ -1089,6 +1090,7 @@ public class LatinIME extends InputMethodService implements
         if (needsToLoadKeyboard) {
             loadKeyboard();
         }
+        mKeyboardSwitcher.refreshWindowInsets();
     }
 
     public void stopShowingInputView() {

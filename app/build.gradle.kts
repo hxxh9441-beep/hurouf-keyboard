@@ -1,3 +1,4 @@
+import java.util.Properties
 import com.android.build.api.variant.ApplicationVariant
 
 plugins {
@@ -10,22 +11,41 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "helium314.keyboard"
+        applicationId = "org.hurouf.keyboard"
         minSdk = 21
         targetSdk = 37
-        versionCode = 4300
-        versionName = "4.3-beta1"
+        versionCode = 4310 // kept above the HeliBoard-based builds so that updates install over them
+        versionName = "0.1.0-beta"
         ndk {
             abiFilters.clear()
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            abiFilters.addAll(listOf("arm64-v8a") + ((findProperty("extraAbis") as String?)?.split(",") ?: emptyList())) // modern phones only (saves ~2 MB); -PextraAbis=x86_64 adds an emulator ABI
         }
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+    }
+
+    // UI languages: Arabic + English only (default resources are English)
+    androidResources {
+        localeFilters.addAll(listOf("ar", "en"))
+    }
+
+    // release signing: keystore lives outside the repository, see keystore/keystore.properties
+    val keystorePropsFile = rootProject.file("../keystore/keystore.properties")
+    val hasReleaseKey = keystorePropsFile.exists()
+    if (hasReleaseKey) {
+        val props = Properties().apply { keystorePropsFile.inputStream().use { load(it) } }
+        signingConfigs.create("hurouf") {
+            storeFile = file(props.getProperty("storeFile"))
+            storePassword = props.getProperty("storePassword")
+            keyAlias = props.getProperty("keyAlias")
+            keyPassword = props.getProperty("keyPassword")
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true
-            isShrinkResources = false
+            isShrinkResources = false // upstream keeps this off: some resources are looked up by name at runtime
+            if (hasReleaseKey) signingConfig = signingConfigs.getByName("hurouf")
             isDebuggable = false
             isJniDebuggable = false
         }
@@ -66,7 +86,7 @@ android {
             }
             variant.outputs.forEach { output ->
                 if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
-                    output.outputFileName = "HeliBoard_${defaultConfig.versionName}-${variant.buildType}.apk"
+                    output.outputFileName = "Hurouf_${defaultConfig.versionName}-${variant.buildType}.apk"
                 }
             }
         }

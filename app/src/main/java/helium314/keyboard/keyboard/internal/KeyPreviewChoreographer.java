@@ -85,7 +85,10 @@ public final class KeyPreviewChoreographer {
     private void placeKeyPreview(Key key, KeyPreviewView keyPreviewView, KeyboardIconsSet iconsSet,
             KeyDrawParams drawParams, int fullKeyboardViewWidth, int[] originCoords) {
         keyPreviewView.setPreviewVisual(key, iconsSet, drawParams);
-        keyPreviewView.measure(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        // Hurouf: bubble with exactly the width of the key, and a bit taller than the key
+        keyPreviewView.measure(
+                View.MeasureSpec.makeMeasureSpec(key.getDrawWidth(), View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(Math.round(key.getHeight() * 1.3f), View.MeasureSpec.EXACTLY));
         mParams.setGeometry(keyPreviewView);
         int previewWidth = keyPreviewView.getMeasuredWidth();
         int previewHeight = keyPreviewView.getMeasuredHeight();
@@ -112,7 +115,8 @@ public final class KeyPreviewChoreographer {
 
         // The key preview is placed vertically above the top edge of the parent key with an
         // arbitrary offset.
-        int previewY = key.getY() - previewHeight + key.getHeight() - mParams.mPreviewOffset
+        // Hurouf: the bubble sits directly on top of the key (1dp overlap)
+        int previewY = key.getY() - previewHeight + Math.round(keyPreviewView.getResources().getDisplayMetrics().density)
                 + CoordinateUtils.y(originCoords);
 
         ViewLayoutUtils.placeViewAt(keyPreviewView, previewX, previewY, previewWidth, previewHeight);

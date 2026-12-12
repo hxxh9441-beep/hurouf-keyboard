@@ -50,6 +50,22 @@ public final class InputView extends FrameLayout {
         ViewKt.doOnNextLayout(this, this::onNextLayout);
     }
 
+    /**
+     * Hurouf: the navigation bar area below the keys is made by the system (Android 15+ draws its buttons
+     * inside the keyboard window). The insets are not always applied again when the visible panel changes
+     * (letters / emoji / clipboard) or when the window is shown again, so the bottom row could end up under
+     * the system buttons. Requesting them again (also a bit later, after layout) fixes this.
+     */
+    public void refreshWindowInsets() {
+        requestApplyInsets();
+        post(() -> {
+            requestApplyInsets();
+            final View decor = getRootView();
+            if (decor != null && decor != this) decor.requestApplyInsets();
+        });
+        postDelayed(this::requestApplyInsets, 150);
+    }
+
     public void setKeyboardTopPadding(final int keyboardTopPadding) {
         mKeyboardTopPaddingForwarder.setKeyboardTopPadding(keyboardTopPadding);
     }

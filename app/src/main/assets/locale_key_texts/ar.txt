@@ -17,8 +17,9 @@ punctuation !fixedColumnOrder!7 ّ◌|ّ ْ◌|ْ َ◌|َ ِ◌|ِ ُ◌|ُ ٍ�
 » ‚ ‘ ’ ‹ ›
 
 [labels]
-alphabet: أ‌ب‌ج
-symbol: ٣٢١؟
+alphabet: ابج
+symbol: ١٢٣
+shift_symbol: #+=
 comma: ،
 question: ؟
 

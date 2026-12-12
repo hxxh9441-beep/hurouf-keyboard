@@ -246,6 +246,13 @@ public class KeyboardParams {
                     R.styleable.Keyboard_verticalGap, 1, 1, 0) * sv.mKeyGapScale;
             mHorizontalGap = (int) (mRelativeHorizontalGap * width);
             mVerticalGap = (int) (mRelativeVerticalGap * height);
+            if (attr == null && mId.getElement().isAlphaOrSymbol() && ResourceUtils.useRatioGeometry(context.getResources())) {
+                // Hurouf: gaps are ratios of the screen width (see ResourceUtils)
+                mHorizontalGap = (int) (ResourceUtils.KEY_HORIZONTAL_GAP * width * sv.mKeyGapScale);
+                mVerticalGap = (int) (ResourceUtils.KEY_VERTICAL_GAP * width * sv.mKeyGapScale);
+                mRelativeHorizontalGap = mHorizontalGap / (float) width;
+                mRelativeVerticalGap = mVerticalGap / (float) height;
+            }
 
             mBaseHeight = mOccupiedHeight - mTopPadding - mBottomPadding + mVerticalGap;
             mDefaultRowHeight = ResourceUtils.getDimensionOrFraction(keyboardAttr,

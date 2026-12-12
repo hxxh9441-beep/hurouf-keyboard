@@ -24,7 +24,7 @@
     <string name="use_double_space_period_summary">"يؤدي النقر مرّتين على مفتاح المسافة إلى إدخال نقطة متبوعة بمسافة"</string>
     <string name="auto_cap">"أحرف كبيرة تلقائيًا"</string>
     <string name="auto_cap_summary">"كتابة الحرف الأول من كل جملة بحرف كبير"</string>
-    <string name="edit_personal_dictionary">"القاموس الشخصي"</string>
+    <string name="edit_personal_dictionary">الاختصارات والكلمات الشخصية</string>
     <string name="main_dictionary">"القاموس الرئيسي"</string>
     <string name="prefs_show_suggestions">أظهِر اقتراحات التصحيح</string>
     <string name="prefs_show_suggestions_summary">أظهِر الكلمات المقترحة أثناء الكتابة</string>
@@ -86,14 +86,14 @@
     <string name="version_text">الإصدار %s</string>
     <string name="user_dict_settings_add_shortcut_option_name">"الاختصار:"</string>
     <string name="user_dict_settings_add_locale_option_name">"اللغة:"</string>
-    <string name="user_dict_settings_add_word_hint">"اكتب كلمة"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"اختصار اختياري"</string>
+    <string name="user_dict_settings_add_word_hint">الكلمة أو النص الكامل</string>
+    <string name="user_dict_settings_add_shortcut_hint">الاختصار (اختياري)</string>
     <string name="user_dict_settings_edit_dialog_title">"تعديل كلمة"</string>
     <string name="user_dict_settings_all_languages">"لجميع اللغات"</string>
     <string name="user_dict_settings_more_languages">"مزيد من اللغات…"</string>
     <string name="show_emoji_key">مفتاح الرموز التعبيرية</string>
     <string name="settings_no_limit">بلا حدود</string>
-    <string name="ime_settings">إعدادات HeliBoard</string>
+    <string name="ime_settings">إعدادات Hurouf</string>
     <string name="settings_category_input">الإدخال</string>
     <string name="prefs_force_incognito_mode_summary">تعطيل تعلم الكلمات الجديدة</string>
     <string name="more_keys_strip_description">المزيد من المفاتيح</string>
@@ -103,8 +103,8 @@
     <string name="settings_category_suggestions">الاقتراحات</string>
     <string name="settings_category_experimental">تجريبي</string>
     <string name="settings_category_miscellaneous">متنوعة</string>
-    <string name="spell_checker_service_name">المدقق الإملائي لـ HeliBoard</string>
-    <string name="android_spell_checker_settings">إعدادات المدقق الإملائي لـ HeliBoard</string>
+    <string name="spell_checker_service_name">المدقق الإملائي لـ Hurouf</string>
+    <string name="android_spell_checker_settings">إعدادات المدقق الإملائي لـ Hurouf</string>
     <string name="number_row">صف الأرقام</string>
     <string name="number_row_summary">أظهِر صف الأرقام دائما</string>
     <string name="day_night_mode_summary">سيتبع المظهر إعدادات النظام</string>
@@ -163,7 +163,7 @@
     <string name="save_log">احفظ السجلّ</string>
     <string name="license">رخصة مفتوحة المصدر</string>
     <string name="select_color_spacebar_text">نص زر المسافة البيضاء</string>
-    <string name="about_github_link">الرابط إلى جت هب</string>
+    <string name="about_github_link">المشروع الأصلي: HeliBoard على جت هب</string>
     <string name="backup_restore_title">النسخ الاحتياطي والإسترجاع</string>
     <string name="user_dict_settings_add_weight_value">الوزن:</string>
     <string name="settings_screen_about">عن</string>
@@ -372,8 +372,8 @@
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">مسافة (تخطيط الأرقام)</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">الفاصلة المجازية</string>
     <string name="subtype_dru">درغوة (أوراخي)</string>
-    <string name="auto_correct_shortcuts">اختصار التصحيح التلقائي</string>
-    <string name="auto_correct_shortcuts_summary">قد يتم توسيع الاختصارات عند تفعيلها بواسطة التصحيح التلقائي</string>
+    <string name="auto_correct_shortcuts">توسيع الاختصارات تلقائيًا</string>
+    <string name="auto_correct_shortcuts_summary">يتحول الاختصار إلى نصه الكامل عند الضغط على المسافة</string>
     <string name="custom_font">تعيين خط مخصص من الملف</string>
     <string name="vibrate_in_dnd_mode">اهتزاز في وضع عدم الازعاج</string>
     <string name="subtype_generic_phonetic">%s (صوتي)</string>
@@ -455,7 +455,7 @@
     <string name="gesture_data_screen">جمع بيانات الإيماءات</string>
     <string name="gesture_data_description">&lt;b&gt;مرحبًا بك في شاشة جمع بيانات الإيماءات!&lt;/b&gt;&lt;br/&gt;&lt;br/&gt; هذا جزء من &lt;a href=https://nlnet.nl/project/GestureTyping&gt;مشروع ممول من مؤسسة NLnet&lt;/a&gt; يسعى لإنتاج مكتبة مفتوحة المصدر بالكامل للكتابة بالإيماءات، قادرة على استبدال مكتبة جوجل مغلقة المصدر.&lt;br/&gt; من المخطط أن تكون النتيجة بديلاً بسيطاً للوحات المفاتيح القائمة على مشروع أندرويد مفتوح المصدر (AOSP)، ولكنها ستكون قابلة للاستخدام أيضًا مع لوحات مفاتيح أخرى، مثل FlorisBoard.&lt;br/&gt;&lt;br/&gt; لتطوير هذه المكتبة، من المفيد جدًا توفر بيانات إيماءات مفصلة بلغات مختلفة ومن مستخدمين مختلفين.&lt;br/&gt; من خلال جمع وتقديم بيانات الكتابة بالإيماءات، يمكنك المساهمة في مجموعة بيانات مفتوحة ستُستخدم لتطوير المكتبة. سيتم نشر مجموعة البيانات بموجب ترخيص CC BY-SA 4.0 بعد فترة من انتهاء مرحلة جمع البيانات في %s. بمجرد جمع البيانات، يمكنك إرسالها باستخدام أيقونة المشاركة الموجودة في أسفل هذه الشاشة.</string>
     <string name="gesture_data_description_modes">الطريقة ”الآمنة“ للمساهمة في هذا النظام هي وضع &lt;i&gt;الجمع النشط&lt;/i&gt;، حيث تُعرض لك كلمة معينة، وتقوم بإدخالها باستخدام الكتابة بالإيماءات.&lt;br&gt; كما يمكنك استخدام وضع &lt;i&gt;الجمع في الخلفية&lt;/i&gt;، حيث يمكنك تقديم عينات من طريقة الكتابة بالإيماءات المعتادة لديك في تطبيقات أخرى. نظرًا لحساسية هذه الطريقة، فهي اختيارية وقابلة للتضبيط، وتحتوي على شاشة مراجعة للبيانات التي توشك على إرسالها.</string>
-    <string name="gesture_data_description_privacy">الخصوصية\n\nتتكون البيانات التي ترسلها من الكلمة المستهدفة، وتخطيط لوحة المفاتيح وأبعادها، والإيماءة (الأوقات والإحداثيات)، والاقتراحات المقدمة من المكتبة الحالية، ورمز التجزئة (hash) للقواميس المستخدمة، وإصدار التطبيق، ووضع جمع البيانات، وما إذا كانت مكتبة الكتابة بالإيماءات هي مكتبة جوجل الافتراضية، ومعرف خاص بكل إيماءة.\nسيتم تنزيل البيانات المُرسلة وحذفها من صندوق بريد ProtonMail حيث تُخزّن في أقرب وقت ممكن. وبعد انتهاء مرحلة جمع بيانات الإيماءات، سيتم نشر مجموعة البيانات المتراكمة من جميع المستخدمين بموجب رخصة المشاع الإبداعي (Creative Commons BY-SA 4.0).\n\nكجزء من محاولة حماية خصوصيتك، لن يتم إدراجك صراحةً كمؤلف. سيكون الفضل لك تحت مسمى \"المساهمون في مشروع بيانات إيماءات HeliBoard\". لا ينبغي أن يكون من الممكن ربط البيانات التي تنشئها في هذه الشاشة بهويتك. ومع ذلك، قد يكون من الممكن تحديد الإيماءات التي قام بها نفس الشخص؛ يمكن القيام بذلك على سبيل المثال من خلال تخطيط لوحة مفاتيح مخصَّص أو أبعاد لوحة المفاتيح أو اللغة أو أسلوب الإيماء الفردي.</string>
+    <string name="gesture_data_description_privacy">الخصوصية\n\nتتكون البيانات التي ترسلها من الكلمة المستهدفة، وتخطيط لوحة المفاتيح وأبعادها، والإيماءة (الأوقات والإحداثيات)، والاقتراحات المقدمة من المكتبة الحالية، ورمز التجزئة (hash) للقواميس المستخدمة، وإصدار التطبيق، ووضع جمع البيانات، وما إذا كانت مكتبة الكتابة بالإيماءات هي مكتبة جوجل الافتراضية، ومعرف خاص بكل إيماءة.\nسيتم تنزيل البيانات المُرسلة وحذفها من صندوق بريد ProtonMail حيث تُخزّن في أقرب وقت ممكن. وبعد انتهاء مرحلة جمع بيانات الإيماءات، سيتم نشر مجموعة البيانات المتراكمة من جميع المستخدمين بموجب رخصة المشاع الإبداعي (Creative Commons BY-SA 4.0).\n\nكجزء من محاولة حماية خصوصيتك، لن يتم إدراجك صراحةً كمؤلف. سيكون الفضل لك تحت مسمى \"المساهمون في مشروع بيانات إيماءات Hurouf\". لا ينبغي أن يكون من الممكن ربط البيانات التي تنشئها في هذه الشاشة بهويتك. ومع ذلك، قد يكون من الممكن تحديد الإيماءات التي قام بها نفس الشخص؛ يمكن القيام بذلك على سبيل المثال من خلال تخطيط لوحة مفاتيح مخصَّص أو أبعاد لوحة المفاتيح أو اللغة أو أسلوب الإيماء الفردي.</string>
     <string name="gesture_data_privacy">الخصوصيّة</string>
     <string name="gesture_data_get_data">شارك ملف بيانات الإيماءات</string>
     <string name="gesture_data_delete_data">امحُ ملف بيانات الإيماءات</string>
@@ -486,7 +486,7 @@
     <string name="gesture_data_email_body">هام:\n\nأهلاً بك!\nنود تذكيرك بأن هذه البيانات ستتم مشاركتها علنًا بموجب رخصة المشاع الإبداعي (CC BY-SA 4.0)، ولن يتم إدراج اسمك كمؤلف وذلك لحماية خصوصيتك.\n\nشكرًا لمشاركتنا حقوق بياناتك. سنحرص على استخدامها بشكل جيد!\n\nيُرجى ملاحظة أن تغيير صياغة هذا الإشعار لا يغير ما سنفعله ببياناتك. هذا ليس عقدًا للتعديل، بل هو مجرد تذكير ودي!\nإذا كنت ترغب في إرسال رسالة إلينا مع بياناتك، فاكتبها أسفل الخط هنا.\n---------------------------------------------</string>
     <string name="emoji_search_title">ابحث في الرموز التعبيرية</string>
     <string name="search_field_placeholder">ابحث</string>
-    <string name="gesture_data_promotion_message">أهلاً بك!\nبما أنك ثبَّت مكتبة الكتابة بالإيماءات، فقد يهمك مشروع HeliBoard لإنشاء مكتبة كتابة بالإيماءات مفتوحة المصدر بالكامل. يمكنك المساعدة من خلال المساهمة ببيانات الإيماءات. لمزيد من المعلومات، تفضل بزيارة شاشة جمع بيانات الإيماءات.</string>
+    <string name="gesture_data_promotion_message">أهلاً بك!\nبما أنك ثبَّت مكتبة الكتابة بالإيماءات، فقد يهمك مشروع Hurouf لإنشاء مكتبة كتابة بالإيماءات مفتوحة المصدر بالكامل. يمكنك المساعدة من خلال المساهمة ببيانات الإيماءات. لمزيد من المعلومات، تفضل بزيارة شاشة جمع بيانات الإيماءات.</string>
     <string name="gesture_data_reminder_message">أهلاً بك!\nلقد سبق لك استخدام خاصية جمع بيانات الإيماءات، ولكنك لم تضف أي بيانات منذ فترة طويلة. أترغب في المساهمة مجددًا؟</string>
     <string name="ask_later">اسألني لاحقًا</string>
     <string name="gesture_data_take_me_there">خذني إلى هناك</string>
@@ -559,4 +559,19 @@
     <string name="recent_emojis_cleared">مُحت الرموز التعبيرية الحديثة</string>
     <string name="prefs_enable_hardware_keyboard">دعم لوحات المفاتيح المادية</string>
     <string name="accent_shifted_icon">رمز «shift» مع علامة التشديد</string>
+    <string name="hurouf_screen_typing">الكتابة والاقتراحات</string>
+    <string name="hurouf_screen_typing_summary">التصحيح التلقائي واقتراح الكلمات وصوت المفاتيح</string>
+    <string name="hurouf_screen_shortcuts">الاختصارات النصية</string>
+    <string name="hurouf_screen_shortcuts_summary">اكتب اختصارًا ويتحول إلى نص كامل</string>
+    <string name="hurouf_screen_appearance_summary">الثيم الفاتح والداكن وارتفاع الكيبورد</string>
+    <string name="hurouf_screen_clipboard">الحافظة</string>
+    <string name="hurouf_screen_clipboard_summary">سجل الحافظة وشريط الأدوات</string>
+    <string name="hurouf_screen_more">النسخ الاحتياطي والخصوصية</string>
+    <string name="hurouf_screen_more_summary">النسخ الاحتياطي ووضع التخفي ومهلة الضغط المطوّل</string>
+    <string name="hurouf_popup_on_summary">تكبير الحرف فوق إصبعك عند الضغط</string>
+    <string name="hurouf_vibrate_on_summary">اهتزاز خفيف عند ضغط المفتاح</string>
+    <string name="hurouf_sound_on_summary">صوت نقر عند ضغط المفتاح</string>
+    <string name="hurouf_pinned_first_summary">العناصر المثبتة تبقى في أعلى القائمة</string>
+    <string name="hurouf_category_haptics">الاهتزاز</string>
+    <string name="hurouf_setup_subtitle">كيبورد سريع وبسيط وخاص للعربي والإنجليزي.</string>
 </resources>

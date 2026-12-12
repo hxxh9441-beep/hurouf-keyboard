@@ -76,8 +76,28 @@ public final class ResourceUtils {
         return (int)(defaultKeyboardHeight * settingsValues.mKeyboardHeightScale);
     }
 
+    // Hurouf: key geometry as ratios of the screen width (phone, portrait), proportions like a 390 dp wide phone:
+    // gaps 6 (horizontal) and 11 (vertical)
+    public static final float KEY_HEIGHT_TO_WIDTH = 1.47f; // halfway between the iOS-like keys (1.28) and the earlier taller keys (~1.56)
+    public static final float KEY_HORIZONTAL_GAP = 6f / 390f;
+    public static final float KEY_VERTICAL_GAP = 11f / 390f;
+    private static final float KEYBOARD_TOP_PADDING = 0.02335f; // config_keyboard_top_padding_holo, fraction of the keyboard height
+
+    public static boolean useRatioGeometry(final Resources res) {
+        final Configuration c = res.getConfiguration();
+        return c.orientation == Configuration.ORIENTATION_PORTRAIT && c.smallestScreenWidthDp < 600;
+    }
+
     public static int getDefaultKeyboardHeight(final Resources res, final boolean showsNumberRow) {
         final DisplayMetrics dm = res.getDisplayMetrics();
+        if (useRatioGeometry(res)) {
+            final float width = dm.widthPixels;
+            final float keyWidth = width / 11f - KEY_HORIZONTAL_GAP * width; // 11 keys: the longest Arabic row
+            final float rowPitch = KEY_HEIGHT_TO_WIDTH * keyWidth + KEY_VERTICAL_GAP * width;
+            final int rows = showsNumberRow ? 5 : 4;
+            final float height = (rows * rowPitch - KEY_VERTICAL_GAP * width) / (1f - KEYBOARD_TOP_PADDING);
+            return (int) Math.min(height, dm.heightPixels * 0.5f);
+        }
         final float keyboardHeight = res.getDimension(R.dimen.config_default_keyboard_height) * (showsNumberRow ? 1.33f : 1f);
         final float maxKeyboardHeight = res.getFraction(
                 R.fraction.config_max_keyboard_height, dm.heightPixels, dm.heightPixels);

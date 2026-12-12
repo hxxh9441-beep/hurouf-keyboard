@@ -9,11 +9,11 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2"
     tools:ignore="MissingTranslation">
     <!-- Name of Android spell checker service. The app name should not be translated. -->
-    <string name="spell_checker_service_name">HeliBoard Spell Checker</string>
+    <string name="spell_checker_service_name">Hurouf Spell Checker</string>
     <!-- Title for IME settings screen. The app name should not be translated. -->
-    <string name="ime_settings">HeliBoard Settings</string>
+    <string name="ime_settings">Hurouf Settings</string>
     <!-- Title for the spell checking service settings screen. The app name should not be translated. -->
-    <string name="android_spell_checker_settings">HeliBoard Spell Checker Settings</string>
+    <string name="android_spell_checker_settings">Hurouf Spell Checker Settings</string>
     <!-- Option to provide vibrate/haptic feedback on keypress -->
     <string name="vibrate_on_keypress">Vibrate on keypress</string>
     <!-- Option to provide vibrate/haptic feedback on keypress even in do not disturb mode -->
@@ -115,7 +115,7 @@
     <!-- Description for option to enable auto capitalization of sentences -->
     <string name="auto_cap_summary">Capitalize the first word of each sentence</string>
     <!-- Option to edit personal dictionary.-->
-    <string name="edit_personal_dictionary">Personal dictionary</string>
+    <string name="edit_personal_dictionary">Shortcuts &amp; personal words</string>
     <!-- Name of the main dictionary, as opposed to auxiliary dictionaries (medical/entertainment/sports...) -->
     <string name="main_dictionary">Main dictionary</string>
     <!-- Option to enable showing suggestions -->
@@ -145,9 +145,9 @@
     <!-- Option to change the confidence level of the auto correction -->
     <string name="auto_correction_confidence">Auto-correction confidence</string>
     <!-- Option to enable auto correction for shortcuts (will correct shortcut to the actual word) -->
-    <string name="auto_correct_shortcuts">Auto-correct shortcuts</string>
+    <string name="auto_correct_shortcuts">Expand shortcuts automatically</string>
     <!-- Description for auto_correct_shortcuts -->
-    <string name="auto_correct_shortcuts_summary">When enabled shortcuts might be expanded by autocorrect</string>
+    <string name="auto_correct_shortcuts_summary">A shortcut turns into its full text when you press space</string>
     <!-- Option to enable auto correction for for capitalized suggestions (by pressing shift) -->
     <string name="auto_correct_capitalized_suggestions">Auto-correct capitalized suggestions</string>
     <!-- Description for auto_correct_capitalized_suggestions -->
@@ -694,9 +694,9 @@ New dictionary:
     <!-- User dictionary settings. Label to put before the language field. -->
     <string name="user_dict_settings_add_locale_option_name">Language:</string>
     <!-- User dictionary settings. Hint for the text field to type the word to add to the user dictionary. -->
-    <string name="user_dict_settings_add_word_hint">Type a word</string>
+    <string name="user_dict_settings_add_word_hint">Word or full text</string>
     <!-- User dictionary settings. Hint for the text field to type the optional shortcut to add to the user dictionary. -->
-    <string name="user_dict_settings_add_shortcut_hint">Optional shortcut</string>
+    <string name="user_dict_settings_add_shortcut_hint">Shortcut (optional)</string>
     <!-- User dictionary settings. The title of the dialog to edit an existing word in the user dictionary. -->
     <string name="user_dict_settings_edit_dialog_title">Edit word</string>
     <!-- User dictionary settings. The list item to choose to insert a word into the user dictionary for all languages -->
@@ -803,7 +803,7 @@ New dictionary:
     <!-- version for about screen -->
     <string name="version">Version</string>
     <!-- github repo link for about screen -->
-    <string name="about_github_link">View on GitHub</string>
+    <string name="about_github_link">Original project: HeliBoard on GitHub</string>
     <!-- link to the wiki for about screen -->
     <string name="about_wiki_link">Go to Wiki</string>
     <!-- description for wiki link -->
@@ -1029,7 +1029,7 @@ New dictionary:
         Submitted data will be downloaded and deleted from the ProtonMail mailbox where it is stored at our earliest convenience.
         After the gesture data gathering phase has ended, the accumulated data set from all users will be published under the Creative Commons BY-SA 4.0 license.\n\n
 
-        As part of trying to protect your privacy, you won\'t be listed explicitly as an author. Your credit will be as \"The HeliBoard Gesture Data Project Contributors.\" It should not be possible to connect the data you generate in this screen to your identity. However, it might be possible to determine which gestures were made by the same person.
+        As part of trying to protect your privacy, you won\'t be listed explicitly as an author. Your credit will be as \"The Hurouf Gesture Data Project Contributors.\" It should not be possible to connect the data you generate in this screen to your identity. However, it might be possible to determine which gestures were made by the same person.
         This can be done e.g. from a custom keyboard layout, keyboard dimensions, language, or individual gesturing style.\n\n
     </string>
     <!-- Button text for showing gesture_data_description_privacy
@@ -1058,7 +1058,7 @@ New dictionary:
     <!-- Text requesting the user to gesture a word
      string will probably be removed once data gathering is finished (end of 2026 latest) -->
     <string name="gesture_data_please_type">Please gesture type:</string>
-    <!-- Text requesting the user to switch to HeliBoard, in case a different keyboard app is active
+    <!-- Text requesting the user to switch to Hurouf, in case a different keyboard app is active
      string will probably be removed once data gathering is finished (end of 2026 latest) -->
     <string name="gesture_data_please_switch_keyboard">Please switch to %s</string>
     <!-- Button for saving data and go to next word (now only shows up when the word %s is not in suggestions)
@@ -1144,7 +1144,7 @@ New dictionary:
      string will probably be removed once data gathering is finished (end of 2026 latest) -->
     <string name="gesture_data_promotion_message">
         Hey there!\n
-        Since you installed the gesture typing library, you might be interested in HeliBoard\'s project for creating a fully open gesture typing library.
+        Since you installed the gesture typing library, you might be interested in Hurouf\'s project for creating a fully open gesture typing library.
         You can help by contributing gesture data. For more information visit the gesture data gathering screen.
     </string>
     <!-- Message asking the user to contribute to gesture data gathering again (dialog in main settings)
@@ -1322,4 +1322,19 @@ New dictionary:
     <string name="gesture_data_swipe_o_scope">Tool for visualizing gesture data: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
 
     <!-- new strings should go above the section for gesture data gathering -->
+    <string name="hurouf_screen_typing">Typing &amp; suggestions</string>
+    <string name="hurouf_screen_typing_summary">Auto-correct, word suggestions, key feedback</string>
+    <string name="hurouf_screen_shortcuts">Text shortcuts</string>
+    <string name="hurouf_screen_shortcuts_summary">Type a short form and it expands to the full text</string>
+    <string name="hurouf_screen_appearance_summary">Light and dark theme, keyboard height</string>
+    <string name="hurouf_screen_clipboard">Clipboard</string>
+    <string name="hurouf_screen_clipboard_summary">Clipboard history and the toolbar</string>
+    <string name="hurouf_screen_more">Backup &amp; privacy</string>
+    <string name="hurouf_screen_more_summary">Backup, incognito mode, long-press delay</string>
+    <string name="hurouf_popup_on_summary">Show the key bigger above your finger</string>
+    <string name="hurouf_vibrate_on_summary">Short vibration when you press a key</string>
+    <string name="hurouf_sound_on_summary">Click sound when you press a key</string>
+    <string name="hurouf_pinned_first_summary">Pinned items stay at the top of the list</string>
+    <string name="hurouf_category_haptics">Vibration</string>
+    <string name="hurouf_setup_subtitle">A fast, simple and private keyboard for Arabic and English.</string>
 </resources>

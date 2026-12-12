@@ -34,9 +34,10 @@ class SettingsContainer(context: Context) {
     fun filter(searchTerm: String): List<Setting> {
         val term = searchTerm.lowercase()
         val results = mutableSetOf<Setting>()
-        list.forEach { setting -> if (setting.title.lowercase().startsWith(term)) results.add(setting) }
-        list.forEach { setting -> if (setting.title.lowercase().split(' ').any { it.startsWith(term) }) results.add(setting) }
-        list.forEach { setting ->
+        val visible = list.filter { it.key in helium314.keyboard.settings.screens.SimpleSettings.keys }
+        visible.forEach { setting -> if (setting.title.lowercase().startsWith(term)) results.add(setting) }
+        visible.forEach { setting -> if (setting.title.lowercase().split(' ').any { it.startsWith(term) }) results.add(setting) }
+        visible.forEach { setting ->
             if (setting.description?.lowercase()?.split(' ')?.any { it.startsWith(term) } == true)
                 results.add(setting)
         }

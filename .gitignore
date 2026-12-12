@@ -15,3 +15,12 @@ tools/*.txt
 *.patch
 *.diff
 *.sh
+
+# signing keys and local config must never be committed
+keystore/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+*.apk
+*.aab

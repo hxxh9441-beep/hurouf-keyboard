@@ -274,6 +274,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
 
         if (Settings.getValues().mAutoHideToolbar) setToolbarVisibility(false)
+        updatePinnedKeysVisibility()
     }
 
     fun setMoreSuggestionsHeight(remainingHeight: Int) {
@@ -518,8 +519,13 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
 
         toolbarExpandKey.setOnClickListener(if (!toolbarIsExpandable) null else this)
-        pinnedKeys.visibility = suggestionsStrip.visibility
         isExternalSuggestionVisible = false
+        updatePinnedKeysVisibility()
+    }
+
+    // Hurouf: the pinned clipboard button stays visible next to suggestions
+    private fun updatePinnedKeysVisibility() {
+        pinnedKeys.isVisible = suggestionsStrip.isVisible
     }
 
     private fun addKeyToPinnedKeys(pinnedKey: ToolbarKey) {
